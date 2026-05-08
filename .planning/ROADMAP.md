@@ -8,7 +8,7 @@
 
 | # | Phase | Goal | Requirements | Success Criteria |
 |---|-------|------|--------------|------------------|
-| 1 | 3/5 | In Progress|  | 5 |
+| 1 | 4/5 | In Progress|  | 5 |
 | 2 | Collection Management | User can manually add stickers and track their collection | COLL-01 through COLL-05, ALBU-03, ALBU-05, ALBU-06, COND-01 | 5 |
 | 3 | Search & Insights | User can search stickers and view completion statistics | SRCH-01 through SRCH-04, STAT-01, STAT-02, STAT-03, DATA-02 | 5 |
 
@@ -43,7 +43,7 @@
 4. User can log out from any screen and return to login
 5. User can create a new album, view it organized by team/pages, and see completion percentage
 
-**Plans:** 3/5 plans executed
+**Plans:** 4/5 plans executed
 
 Plans:
 - [x] 01-01-PLAN.md — Bootstrap: pubspec.yaml dependencies, app skeleton, Wave 0 test scaffolds

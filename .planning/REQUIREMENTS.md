@@ -9,11 +9,11 @@ MVP scope: Collection tracking for 2026 Panini FIFA World Cup album. Focus on co
 
 ### Authentication & Accounts
 
-- [ ] **AUTH-01**: User can create account with email and password
-- [ ] **AUTH-02**: User can log in with existing email/password
-- [ ] **AUTH-03**: User can reset password via email link
+- [x] **AUTH-01**: User can create account with email and password
+- [x] **AUTH-02**: User can log in with existing email/password
+- [x] **AUTH-03**: User can reset password via email link
 - [x] **AUTH-04**: User session persists across app restarts
-- [ ] **AUTH-05**: User can log out from any screen
+- [x] **AUTH-05**: User can log out from any screen
 
 ### Collection Management
 
@@ -105,11 +105,11 @@ Which phases cover which requirements. Mapped during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Phase 1 | Pending |
-| AUTH-02 | Phase 1 | Pending |
-| AUTH-03 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Complete |
+| AUTH-02 | Phase 1 | Complete |
+| AUTH-03 | Phase 1 | Complete |
 | AUTH-04 | Phase 1 | Complete |
-| AUTH-05 | Phase 1 | Pending |
+| AUTH-05 | Phase 1 | Complete |
 | COLL-01 | Phase 2 | Pending |
 | COLL-02 | Phase 2 | Pending |
 | COLL-03 | Phase 2 | Pending |

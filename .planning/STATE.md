@@ -27,11 +27,11 @@
 |------|--------|-------|
 | **Roadmap** | Complete | 3 phases identified, 27/27 requirements mapped |
 | **Current Phase** | Phase 1 (Foundation) | In Progress |
-| **Active Plan** | Plan 04 of 05 | 01-03 complete; 01-04 (auth UI) next |
-| **Progress** | 60% Phase 1 | Plans 01-01, 01-02, 01-03 complete |
+| **Active Plan** | Plan 05 of 05 | 01-04 tasks done; at checkpoint:human-verify |
+| **Progress** | 80% Phase 1 | Plans 01-01, 01-02, 01-03, 01-04 tasks 1-2 complete |
 
 **Phase Status:**
-- Phase 1 (Foundation): In Progress (3/5 plans complete)
+- Phase 1 (Foundation): In Progress (4/5 plans complete, 01-04 at human-verify checkpoint)
 - Phase 2 (Collection Management): Blocked until Phase 1
 - Phase 3 (Search & Insights): Blocked until Phase 2 (can parallelize with Phase 2 after Phase 1)
 
@@ -66,6 +66,8 @@
 | FakeSession uses Mock not Fake | mocktail needs Mock to stub getters during when() registration; Fake throws UnimplementedError before stub is set | Plan 01-03 |
 | Riverpod 3.x: AsyncValue.value not .valueOrNull | valueOrNull removed in Riverpod 3.x; .value returns null when not in data state | Plan 01-03 |
 | signInWithOAuth returns Future<bool> | supabase_flutter v2 signInWithOAuth returns bool (launched browser), not AuthResponse | Plan 01-03 |
+| Consumer widget in /home GoRoute | Used Consumer to access ref for logout button without changing route builder signature | Plan 01-04 |
+| Keep authState.value in router | Maintain Riverpod 3.x .value (not .valueOrNull) consistency established in plan 01-03 | Plan 01-04 |
 
 ---
 
@@ -116,17 +118,19 @@
 ## Session Continuity
 
 **What Changed This Session:**
-- Plan 01-03: AuthService, supabase_provider, AuthNotifier, GoRouter, SplashScreen, main.dart updated
-- 11 tests passing (8 unit + 3 widget); 0 analyze issues
+- Plan 01-04: AuthFormField, LoginScreen, SignupScreen, PasswordResetScreen created; GoRouter wired with real screens; /home placeholder has logout button
+- 0 analyze issues on all auth screens and router
 
 **Completed Plans:**
 - 01-01: Flutter project bootstrap, app skeleton, Wave 0 test scaffolds (commits da6b8ce, e76d366) — COMPLETE (01-01-SUMMARY.md)
 - 01-02 Tasks 1-2: Schema + RLS + Seed SQL files (commits e3a3245, 9962399) — at checkpoint (schema not yet applied)
 - 01-03: Auth backbone — AuthService, AuthNotifier, GoRouter, SplashScreen, main.dart wired (commits e8cfe96, 115ff98) — COMPLETE (01-03-SUMMARY.md)
+- 01-04 Tasks 1-2: Auth screens (LoginScreen, SignupScreen, PasswordResetScreen, AuthFormField) + GoRouter wiring (commits 1062ddd, 56a168b) — at checkpoint:human-verify (01-04-SUMMARY.md)
 
 **For Next Session:**
-- Load STATE.md and 01-03-SUMMARY.md
-- Execute Plan 01-04 (auth UI: login, signup, password reset screens)
+- Load STATE.md and 01-04-SUMMARY.md
+- User verifies full auth flow at checkpoint:human-verify (type "auth verified" to continue)
+- Execute Plan 01-05 (sticker UI / album view)
 - Apply SQL to Supabase if not done (Plan 01-02 checkpoint still pending)
 
 ---
