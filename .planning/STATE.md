@@ -27,11 +27,11 @@
 |------|--------|-------|
 | **Roadmap** | Complete | 3 phases identified, 27/27 requirements mapped |
 | **Current Phase** | Phase 1 (Foundation) | In Progress |
-| **Active Plan** | Plan 02 of 05 — Checkpoint | Awaiting user: "schema applied" |
-| **Progress** | 40% Phase 1 | Plans 01-01 (complete) and 01-02 tasks 1-2 complete |
+| **Active Plan** | Plan 04 of 05 | 01-03 complete; 01-04 (auth UI) next |
+| **Progress** | 60% Phase 1 | Plans 01-01, 01-02, 01-03 complete |
 
 **Phase Status:**
-- Phase 1 (Foundation): In Progress (2/5 plans complete, 01-02 at checkpoint)
+- Phase 1 (Foundation): In Progress (3/5 plans complete)
 - Phase 2 (Collection Management): Blocked until Phase 1
 - Phase 3 (Search & Insights): Blocked until Phase 2 (can parallelize with Phase 2 after Phase 1)
 
@@ -63,6 +63,9 @@
 | stickers table has no RLS | Public reference data; GRANT SELECT to anon and authenticated roles | Plan 01-02 |
 | user_stickers.sticker_id uses ON DELETE RESTRICT | Prevents catalog deletion from breaking collections | Plan 01-02 |
 | Profile trigger uses SECURITY DEFINER | Allows trigger to insert into profiles before user has a session | Plan 01-02 |
+| FakeSession uses Mock not Fake | mocktail needs Mock to stub getters during when() registration; Fake throws UnimplementedError before stub is set | Plan 01-03 |
+| Riverpod 3.x: AsyncValue.value not .valueOrNull | valueOrNull removed in Riverpod 3.x; .value returns null when not in data state | Plan 01-03 |
+| signInWithOAuth returns Future<bool> | supabase_flutter v2 signInWithOAuth returns bool (launched browser), not AuthResponse | Plan 01-03 |
 
 ---
 
@@ -98,34 +101,34 @@
 
 ## Blockers / Issues
 
-- **Plan 01-02 at checkpoint**: Awaiting user to apply SQL migrations to Supabase project and confirm with "schema applied". Plans 01-03, 01-04, 01-05 are blocked until schema is live.
+- **Plan 01-02 at checkpoint**: Awaiting user to apply SQL migrations to Supabase project and confirm with "schema applied". Plans 01-04 and 01-05 may still be blocked until schema is live.
 
 ---
 
 ## Next Steps
 
-1. User applies SQL to Supabase (see Plan 01-02 checkpoint instructions)
-2. User types "schema applied" to resume Plan 01-02 continuation
-3. Execute Plans 01-03 (auth), 01-04 (album), 01-05 (sticker UI) in parallel (Wave 2)
+1. User applies SQL to Supabase (see Plan 01-02 checkpoint instructions) if not done yet
+2. Execute Plan 01-04 (auth UI screens: login, signup, password reset)
+3. Execute Plan 01-05 (sticker UI / album view)
 
 ---
 
 ## Session Continuity
 
 **What Changed This Session:**
-- Plan 01-01: Flutter project created, pubspec.yaml configured with all dependencies
-- Plan 01-02: Database schema (4 tables), RLS policies, sticker seed (1028 rows) SQL files created
-- Plan 01-02 is at checkpoint:human-verify — user must apply SQL to Supabase
+- Plan 01-03: AuthService, supabase_provider, AuthNotifier, GoRouter, SplashScreen, main.dart updated
+- 11 tests passing (8 unit + 3 widget); 0 analyze issues
 
 **Completed Plans:**
 - 01-01: Flutter project bootstrap, app skeleton, Wave 0 test scaffolds (commits da6b8ce, e76d366) — COMPLETE (01-01-SUMMARY.md)
-- 01-02 Tasks 1-2: Schema + RLS + Seed SQL files (commits e3a3245, 9962399) — at checkpoint
+- 01-02 Tasks 1-2: Schema + RLS + Seed SQL files (commits e3a3245, 9962399) — at checkpoint (schema not yet applied)
+- 01-03: Auth backbone — AuthService, AuthNotifier, GoRouter, SplashScreen, main.dart wired (commits e8cfe96, 115ff98) — COMPLETE (01-03-SUMMARY.md)
 
 **For Next Session:**
-- Load STATE.md and .planning/phases/01-foundation-auth-album-setup/01-02-SUMMARY.md
-- User must confirm "schema applied" before continuing
-- After confirmation: Plans 01-03, 01-04, 01-05 can execute in parallel (Wave 2)
+- Load STATE.md and 01-03-SUMMARY.md
+- Execute Plan 01-04 (auth UI: login, signup, password reset screens)
+- Apply SQL to Supabase if not done (Plan 01-02 checkpoint still pending)
 
 ---
 
-*State snapshot updated: 2026-05-08*
+*State snapshot updated: 2026-05-08 — after Plan 01-03 completion*
