@@ -12,7 +12,7 @@ MVP scope: Collection tracking for 2026 Panini FIFA World Cup album. Focus on co
 - [ ] **AUTH-01**: User can create account with email and password
 - [ ] **AUTH-02**: User can log in with existing email/password
 - [ ] **AUTH-03**: User can reset password via email link
-- [ ] **AUTH-04**: User session persists across app restarts
+- [x] **AUTH-04**: User session persists across app restarts
 - [ ] **AUTH-05**: User can log out from any screen
 
 ### Collection Management
@@ -47,9 +47,9 @@ MVP scope: Collection tracking for 2026 Panini FIFA World Cup album. Focus on co
 
 ### Data Persistence & Sync
 
-- [ ] **DATA-01**: User's collection data persists across app sessions
+- [x] **DATA-01**: User's collection data persists across app sessions
 - [ ] **DATA-02**: User's collection syncs to cloud and is accessible from multiple devices
-- [ ] **DATA-03**: User collection data does not sync until app is online (offline-first)
+- [x] **DATA-03**: User collection data does not sync until app is online (offline-first)
 
 ### Condition & Notes (Optional Enhancement)
 
@@ -108,7 +108,7 @@ Which phases cover which requirements. Mapped during roadmap creation.
 | AUTH-01 | Phase 1 | Pending |
 | AUTH-02 | Phase 1 | Pending |
 | AUTH-03 | Phase 1 | Pending |
-| AUTH-04 | Phase 1 | Pending |
+| AUTH-04 | Phase 1 | Complete |
 | AUTH-05 | Phase 1 | Pending |
 | COLL-01 | Phase 2 | Pending |
 | COLL-02 | Phase 2 | Pending |
@@ -128,9 +128,9 @@ Which phases cover which requirements. Mapped during roadmap creation.
 | STAT-01 | Phase 3 | Pending |
 | STAT-02 | Phase 3 | Pending |
 | STAT-03 | Phase 3 | Pending |
-| DATA-01 | Phase 1 | Pending |
+| DATA-01 | Phase 1 | Complete |
 | DATA-02 | Phase 3 | Pending |
-| DATA-03 | Phase 1 | Pending |
+| DATA-03 | Phase 1 | Complete |
 | COND-01 | Phase 2 | Pending |
 
 **Coverage:**

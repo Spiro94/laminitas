@@ -28,7 +28,7 @@
 | **Roadmap** | Complete | 3 phases identified, 27/27 requirements mapped |
 | **Current Phase** | Phase 1 (Foundation) | In Progress |
 | **Active Plan** | Plan 02 of 05 — Checkpoint | Awaiting user: "schema applied" |
-| **Progress** | 40% Phase 1 | Plans 01-01 and 01-02 tasks 1-2 complete |
+| **Progress** | 40% Phase 1 | Plans 01-01 (complete) and 01-02 tasks 1-2 complete |
 
 **Phase Status:**
 - Phase 1 (Foundation): In Progress (2/5 plans complete, 01-02 at checkpoint)
@@ -58,6 +58,7 @@
 | Offline-first architecture | Phase 1 local persistence + Phase 3 cloud sync = resilient MVP | Locked |
 | Defer v2 features | Trading engine, camera, smart features, notifications pushed to v2 | Locked |
 | Email auth only | OAuth deferred; sufficient for MVP | Locked |
+| Dropped riverpod_test | Incompatible with riverpod_annotation ^4.0.0 (requires riverpod 3.x vs riverpod_test's 2.x); mocktail alone used for test mocking | Plan 01-01 |
 | 1028 total stickers (not 980) | 48 teams x 20 = 960 + 68 special = 1028; research said 980 but math gives 1028 | Plan 01-02 |
 | stickers table has no RLS | Public reference data; GRANT SELECT to anon and authenticated roles | Plan 01-02 |
 | user_stickers.sticker_id uses ON DELETE RESTRICT | Prevents catalog deletion from breaking collections | Plan 01-02 |
@@ -117,7 +118,7 @@
 - Plan 01-02 is at checkpoint:human-verify — user must apply SQL to Supabase
 
 **Completed Plans:**
-- 01-01: Flutter project setup (commit da6b8ce)
+- 01-01: Flutter project bootstrap, app skeleton, Wave 0 test scaffolds (commits da6b8ce, e76d366) — COMPLETE (01-01-SUMMARY.md)
 - 01-02 Tasks 1-2: Schema + RLS + Seed SQL files (commits e3a3245, 9962399) — at checkpoint
 
 **For Next Session:**
