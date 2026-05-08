@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'constants/supabase_config.dart';
 import 'constants/theme.dart';
+import 'router/app_router.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,19 +20,16 @@ Future<void> main() async {
   );
 }
 
-class LaminitasApp extends StatelessWidget {
+class LaminitasApp extends ConsumerWidget {
   const LaminitasApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(appRouterProvider);
+    return MaterialApp.router(
       title: 'Laminitas',
       theme: appTheme,
-      home: const Scaffold(
-        body: Center(
-          child: Text('Laminitas — Phase 1 in progress'),
-        ),
-      ),
+      routerConfig: router,
     );
   }
 }
