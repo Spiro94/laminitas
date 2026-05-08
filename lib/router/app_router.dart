@@ -6,6 +6,9 @@ import '../screens/auth/login_screen.dart';
 import '../screens/auth/signup_screen.dart';
 import '../screens/auth/password_reset_screen.dart';
 import '../screens/splash_screen.dart';
+import '../screens/home_screen.dart';
+import '../screens/album/album_selection_screen.dart';
+import '../screens/album/album_view_screen.dart';
 
 // Route name constants — use these instead of magic strings
 const String routeSplash = '/';
@@ -13,6 +16,7 @@ const String routeLogin = '/login';
 const String routeSignup = '/signup';
 const String routePasswordReset = '/password-reset';
 const String routeHome = '/home';
+const String routeAlbumSelection = '/album-selection';
 const String routeAlbum = '/album';
 
 /// GoRouter instance. Uses ref.read(authProvider) for redirect logic.
@@ -61,28 +65,15 @@ GoRouter createAppRouter(Ref ref) {
       ),
       GoRoute(
         path: routeHome,
-        // Placeholder home — replaced by plan 01-05 with album UI
-        builder: (context, state) => Consumer(
-          builder: (context, ref, _) => Scaffold(
-            appBar: AppBar(
-              title: const Text('Laminitas'),
-              actions: [
-                IconButton(
-                  icon: const Icon(Icons.logout),
-                  tooltip: 'Log out',
-                  onPressed: () => ref.read(authProvider.notifier).signOut(),
-                ),
-              ],
-            ),
-            body: const Center(child: Text('Album view — plan 01-05')),
-          ),
-        ),
+        builder: (context, state) => const HomeScreen(),
+      ),
+      GoRoute(
+        path: routeAlbumSelection,
+        builder: (context, state) => const AlbumSelectionScreen(),
       ),
       GoRoute(
         path: routeAlbum,
-        builder: (context, state) => const Scaffold(
-          body: Center(child: Text('Album — plan 01-05')),
-        ),
+        builder: (context, state) => const AlbumViewScreen(),
       ),
     ],
   );
