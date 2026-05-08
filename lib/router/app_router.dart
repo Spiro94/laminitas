@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/auth_provider.dart';
+import '../screens/auth/login_screen.dart';
+import '../screens/auth/signup_screen.dart';
+import '../screens/auth/password_reset_screen.dart';
 import '../screens/splash_screen.dart';
 
 // Route name constants — use these instead of magic strings
@@ -46,28 +49,33 @@ GoRouter createAppRouter(Ref ref) {
       ),
       GoRoute(
         path: routeLogin,
-        // Placeholder — replaced by plan 01-04
-        builder: (context, state) => const Scaffold(
-          body: Center(child: Text('Login — plan 01-04')),
-        ),
+        builder: (context, state) => const LoginScreen(),
       ),
       GoRoute(
         path: routeSignup,
-        builder: (context, state) => const Scaffold(
-          body: Center(child: Text('Sign Up — plan 01-04')),
-        ),
+        builder: (context, state) => const SignupScreen(),
       ),
       GoRoute(
         path: routePasswordReset,
-        builder: (context, state) => const Scaffold(
-          body: Center(child: Text('Password Reset — plan 01-04')),
-        ),
+        builder: (context, state) => const PasswordResetScreen(),
       ),
       GoRoute(
         path: routeHome,
-        // Placeholder — replaced by plan 01-05
-        builder: (context, state) => const Scaffold(
-          body: Center(child: Text('Home — plan 01-05')),
+        // Placeholder home — replaced by plan 01-05 with album UI
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) => Scaffold(
+            appBar: AppBar(
+              title: const Text('Laminitas'),
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.logout),
+                  tooltip: 'Log out',
+                  onPressed: () => ref.read(authProvider.notifier).signOut(),
+                ),
+              ],
+            ),
+            body: const Center(child: Text('Album view — plan 01-05')),
+          ),
         ),
       ),
       GoRoute(
