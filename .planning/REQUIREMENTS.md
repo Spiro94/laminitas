@@ -101,7 +101,7 @@ Explicitly excluded to maintain focus and avoid scope creep.
 
 ## Traceability
 
-Which phases cover which requirements. Populated during roadmap creation.
+Which phases cover which requirements. Mapped during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
@@ -110,28 +110,28 @@ Which phases cover which requirements. Populated during roadmap creation.
 | AUTH-03 | Phase 1 | Pending |
 | AUTH-04 | Phase 1 | Pending |
 | AUTH-05 | Phase 1 | Pending |
-| COLL-01 | Phase 1 | Pending |
-| COLL-02 | Phase 1 | Pending |
-| COLL-03 | Phase 1 | Pending |
-| COLL-04 | Phase 1 | Pending |
-| COLL-05 | Phase 1 | Pending |
+| COLL-01 | Phase 2 | Pending |
+| COLL-02 | Phase 2 | Pending |
+| COLL-03 | Phase 2 | Pending |
+| COLL-04 | Phase 2 | Pending |
+| COLL-05 | Phase 2 | Pending |
 | ALBU-01 | Phase 1 | Pending |
 | ALBU-02 | Phase 1 | Pending |
-| ALBU-03 | Phase 1 | Pending |
+| ALBU-03 | Phase 2 | Pending |
 | ALBU-04 | Phase 1 | Pending |
-| ALBU-05 | Phase 1 | Pending |
-| ALBU-06 | Phase 1 | Pending |
-| SRCH-01 | Phase 1 | Pending |
-| SRCH-02 | Phase 1 | Pending |
-| SRCH-03 | Phase 1 | Pending |
-| SRCH-04 | Phase 1 | Pending |
-| STAT-01 | Phase 2 | Pending |
-| STAT-02 | Phase 2 | Pending |
-| STAT-03 | Phase 2 | Pending |
+| ALBU-05 | Phase 2 | Pending |
+| ALBU-06 | Phase 2 | Pending |
+| SRCH-01 | Phase 3 | Pending |
+| SRCH-02 | Phase 3 | Pending |
+| SRCH-03 | Phase 3 | Pending |
+| SRCH-04 | Phase 3 | Pending |
+| STAT-01 | Phase 3 | Pending |
+| STAT-02 | Phase 3 | Pending |
+| STAT-03 | Phase 3 | Pending |
 | DATA-01 | Phase 1 | Pending |
-| DATA-02 | Phase 2 | Pending |
+| DATA-02 | Phase 3 | Pending |
 | DATA-03 | Phase 1 | Pending |
-| COND-01 | Phase 1 | Pending |
+| COND-01 | Phase 2 | Pending |
 
 **Coverage:**
 - v1 requirements: 27 total
@@ -139,5 +139,6 @@ Which phases cover which requirements. Populated during roadmap creation.
 - Unmapped: 0 ✓
 
 ---
+
 *Requirements defined: 2026-05-07*  
-*Last updated: 2026-05-07 after research synthesis*
+*Traceability mapped: 2026-05-07*
