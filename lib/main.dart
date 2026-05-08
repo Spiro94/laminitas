@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'constants/supabase_config.dart';
 import 'constants/theme.dart';
+import 'providers/auth_provider.dart';
 import 'router/app_router.dart';
 
 Future<void> main() async {
@@ -25,6 +26,8 @@ class LaminitasApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Watch authProvider to ensure it's being tracked and triggers router redirects
+    ref.watch(authProvider);
     final router = ref.watch(appRouterProvider);
     return MaterialApp.router(
       title: 'Laminitas',
