@@ -46,8 +46,8 @@
 **Plans:** 5 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Bootstrap: pubspec.yaml dependencies, app skeleton, Wave 0 test scaffolds
-- [ ] 01-02-PLAN.md — Database schema, RLS policies, Panini 2026 sticker seed SQL + human checkpoint
+- [x] 01-01-PLAN.md — Bootstrap: pubspec.yaml dependencies, app skeleton, Wave 0 test scaffolds
+- [ ] 01-02-PLAN.md — Database schema, RLS policies, Panini 2026 sticker seed SQL + human checkpoint (AT CHECKPOINT: awaiting "schema applied")
 - [ ] 01-03-PLAN.md — AuthNotifier, AuthService, GoRouter, SplashScreen wired into main.dart
 - [ ] 01-04-PLAN.md — Login, Signup, PasswordReset screens + OAuth + logout + human checkpoint
 - [ ] 01-05-PLAN.md — Album models, AlbumService, providers, HomeScreen, AlbumViewScreen + human checkpoint
@@ -113,7 +113,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation: Auth & Album Setup | 0/5 | Planned | — |
+| 1. Foundation: Auth & Album Setup | 1/5 | In Progress (01-02 at checkpoint) | — |
 | 2. Collection Management | 0/3 | Not started | — |
 | 3. Search & Insights | 0/3 | Not started | — |
 

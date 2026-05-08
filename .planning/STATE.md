@@ -1,8 +1,8 @@
 # Project State: Laminitas
 
 **Project:** Laminitas (Sticker Collection Tracker)  
-**Phase:** Roadmap complete, ready for Phase 1 planning  
-**Date:** 2026-05-07
+**Phase:** Phase 1 (Foundation) — In Progress  
+**Date:** 2026-05-08
 
 ---
 
@@ -26,12 +26,12 @@
 | Item | Status | Notes |
 |------|--------|-------|
 | **Roadmap** | Complete | 3 phases identified, 27/27 requirements mapped |
-| **Current Phase** | Phase 1 (Foundation) | Ready for planning |
-| **Active Plan** | TBD | `/gsd:plan-phase 1` pending |
-| **Progress** | 0% | Roadmap only |
+| **Current Phase** | Phase 1 (Foundation) | In Progress |
+| **Active Plan** | Plan 02 of 05 — Checkpoint | Awaiting user: "schema applied" |
+| **Progress** | 40% Phase 1 | Plans 01-01 and 01-02 tasks 1-2 complete |
 
 **Phase Status:**
-- Phase 1 (Foundation): Not started
+- Phase 1 (Foundation): In Progress (2/5 plans complete, 01-02 at checkpoint)
 - Phase 2 (Collection Management): Blocked until Phase 1
 - Phase 3 (Search & Insights): Blocked until Phase 2 (can parallelize with Phase 2 after Phase 1)
 
@@ -58,6 +58,10 @@
 | Offline-first architecture | Phase 1 local persistence + Phase 3 cloud sync = resilient MVP | Locked |
 | Defer v2 features | Trading engine, camera, smart features, notifications pushed to v2 | Locked |
 | Email auth only | OAuth deferred; sufficient for MVP | Locked |
+| 1028 total stickers (not 980) | 48 teams x 20 = 960 + 68 special = 1028; research said 980 but math gives 1028 | Plan 01-02 |
+| stickers table has no RLS | Public reference data; GRANT SELECT to anon and authenticated roles | Plan 01-02 |
+| user_stickers.sticker_id uses ON DELETE RESTRICT | Prevents catalog deletion from breaking collections | Plan 01-02 |
+| Profile trigger uses SECURITY DEFINER | Allows trigger to insert into profiles before user has a session | Plan 01-02 |
 
 ---
 
@@ -93,31 +97,34 @@
 
 ## Blockers / Issues
 
-None identified. Ready to proceed with Phase 1 planning.
+- **Plan 01-02 at checkpoint**: Awaiting user to apply SQL migrations to Supabase project and confirm with "schema applied". Plans 01-03, 01-04, 01-05 are blocked until schema is live.
 
 ---
 
 ## Next Steps
 
-1. `/gsd:plan-phase 1` → Break down Foundation phase into executable plans
-2. Execute Phase 1 plans in parallel when possible
-3. After Phase 1 completes, parallelize Phases 2 & 3
+1. User applies SQL to Supabase (see Plan 01-02 checkpoint instructions)
+2. User types "schema applied" to resume Plan 01-02 continuation
+3. Execute Plans 01-03 (auth), 01-04 (album), 01-05 (sticker UI) in parallel (Wave 2)
 
 ---
 
 ## Session Continuity
 
 **What Changed This Session:**
-- Roadmap created (3 phases, 27/27 requirements mapped)
-- STATE.md initialized (project memory established)
-- REQUIREMENTS.md traceability updated (requirements → phases)
+- Plan 01-01: Flutter project created, pubspec.yaml configured with all dependencies
+- Plan 01-02: Database schema (4 tables), RLS policies, sticker seed (1028 rows) SQL files created
+- Plan 01-02 is at checkpoint:human-verify — user must apply SQL to Supabase
+
+**Completed Plans:**
+- 01-01: Flutter project setup (commit da6b8ce)
+- 01-02 Tasks 1-2: Schema + RLS + Seed SQL files (commits e3a3245, 9962399) — at checkpoint
 
 **For Next Session:**
-- Load STATE.md to understand current position
-- Check `.planning/ROADMAP.md` for phase structure
-- Load `.planning/[PHASE].md` for detailed plans
-- Read git log to see completed plans
+- Load STATE.md and .planning/phases/01-foundation-auth-album-setup/01-02-SUMMARY.md
+- User must confirm "schema applied" before continuing
+- After confirmation: Plans 01-03, 01-04, 01-05 can execute in parallel (Wave 2)
 
 ---
 
-*State snapshot created: 2026-05-07*
+*State snapshot updated: 2026-05-08*
