@@ -25,10 +25,10 @@ MVP scope: Collection tracking for 2026 Panini FIFA World Cup album. Focus on co
 
 ### Album Structure & Progress
 
-- [ ] **ALBU-01**: User can create new album (select 2026 Panini World Cup)
-- [ ] **ALBU-02**: User can view album progress as percentage complete
+- [x] **ALBU-01**: User can create new album (select 2026 Panini World Cup)
+- [x] **ALBU-02**: User can view album progress as percentage complete
 - [ ] **ALBU-03**: User can view missing stickers list (exportable/shareable format)
-- [ ] **ALBU-04**: User can view album organized by team/pages
+- [x] **ALBU-04**: User can view album organized by team/pages
 - [ ] **ALBU-05**: User can view how many duplicate stickers they have (for trading)
 - [ ] **ALBU-06**: User can mark album pages as complete when all stickers acquired
 
@@ -115,10 +115,10 @@ Which phases cover which requirements. Mapped during roadmap creation.
 | COLL-03 | Phase 2 | Pending |
 | COLL-04 | Phase 2 | Pending |
 | COLL-05 | Phase 2 | Pending |
-| ALBU-01 | Phase 1 | Pending |
-| ALBU-02 | Phase 1 | Pending |
+| ALBU-01 | Phase 1 | Complete |
+| ALBU-02 | Phase 1 | Complete |
 | ALBU-03 | Phase 2 | Pending |
-| ALBU-04 | Phase 1 | Pending |
+| ALBU-04 | Phase 1 | Complete |
 | ALBU-05 | Phase 2 | Pending |
 | ALBU-06 | Phase 2 | Pending |
 | SRCH-01 | Phase 3 | Pending |
