@@ -1,6 +1,7 @@
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:laminitas/services/auth_service.dart';
+import 'package:laminitas/services/album_service.dart';
 
 /// Mock SupabaseClient for use in unit and widget tests.
 class MockSupabaseClient extends Mock implements SupabaseClient {}
@@ -20,3 +21,6 @@ class FakeUser extends Fake implements User {}
 /// Mock AuthService for use in unit tests.
 /// Use this instead of mocking SupabaseClient directly.
 class MockAuthService extends Mock implements AuthService {}
+
+/// Mock AlbumService for use in widget tests.
+class MockAlbumService extends Mock implements AlbumService {}
