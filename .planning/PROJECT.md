@@ -31,7 +31,7 @@ Make tracking and swapping Panini stickers frictionless—the app should feel be
 
 - Location-based swap requests (v2)
 - OAuth/social login (email auth sufficient for MVP)
-- Mobile app (web-first, native mobile later)
+- Web app (mobile-only — iOS/Android)
 - Real-time notifications (v2)
 - User profiles beyond collection tracking (v2)
 
@@ -45,6 +45,7 @@ User motivation: Build something better than the current market and offer value 
 
 - **Timeline**: MVP in 2 weeks max
 - **Tech Stack**: Flutter (frontend), Supabase (backend/database)
+- **Target Platforms**: iOS and Android only (mobile-only)
 - **Target User**: Panini collectors working to complete the 2026 album
 
 ## Key Decisions

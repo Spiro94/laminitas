@@ -15,7 +15,7 @@
 **Technical Stack:**
 - Frontend: Flutter
 - Backend: Supabase (PostgreSQL + auth + real-time sync)
-- Target: Web-first, native mobile later
+- Target: Mobile-only (iOS and Android)
 
 **Timeline Constraint:** MVP in 2 weeks max
 
@@ -53,6 +53,7 @@
 
 | Decision | Rationale | Status |
 |----------|-----------|--------|
+| Mobile-only (iOS/Android) | Focus on native mobile experience; web deferred to v2 | Locked |
 | 3-phase delivery | Allows parallelization of Phases 2 & 3 after Phase 1; aligns with MVP timeline | Locked |
 | Foundation → Collection → Search | Natural workflow: setup → use → analyze | Locked |
 | Offline-first architecture | Phase 1 local persistence + Phase 3 cloud sync = resilient MVP | Locked |

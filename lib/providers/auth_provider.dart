@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as developer;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -45,26 +46,36 @@ class AuthNotifier extends AsyncNotifier<User?> {
   Future<void> signUp(String email, String password) async {
     // Guard against double-tap
     if (state.isLoading) return;
+    developer.log('🔐 AuthNotifier.signUp: starting', name: 'auth.notifier');
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(() async {
       final response = await _authService.signUp(email, password);
       if (response.user == null) {
         throw Exception('Sign-up succeeded but returned null user');
       }
+      developer.log('🔐 AuthNotifier.signUp: complete, user ${response.user!.id}', name: 'auth.notifier');
       return response.user;
     });
+    if (state.hasError) {
+      developer.log('🔐 AuthNotifier.signUp: error — ${state.error}', name: 'auth.notifier');
+    }
   }
 
   Future<void> signIn(String email, String password) async {
     if (state.isLoading) return;
+    developer.log('🔐 AuthNotifier.signIn: starting', name: 'auth.notifier');
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(() async {
       final response = await _authService.signIn(email, password);
       if (response.user == null) {
         throw Exception('Sign-in succeeded but returned null user');
       }
+      developer.log('🔐 AuthNotifier.signIn: complete, user ${response.user!.id}', name: 'auth.notifier');
       return response.user;
     });
+    if (state.hasError) {
+      developer.log('🔐 AuthNotifier.signIn: error — ${state.error}', name: 'auth.notifier');
+    }
   }
 
   Future<void> signOut() async {

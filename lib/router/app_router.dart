@@ -27,20 +27,25 @@ GoRouter createAppRouter(Ref ref) {
     redirect: (context, state) {
       final authState = ref.read(authProvider);
 
-      // Still loading — stay on splash
-      if (authState.isLoading) return routeSplash;
-
-      final isAuthenticated = authState.value != null;
       final isOnAuthRoute = state.matchedLocation == routeLogin ||
           state.matchedLocation == routeSignup ||
-          state.matchedLocation == routePasswordReset ||
-          state.matchedLocation == routeSplash;
+          state.matchedLocation == routePasswordReset;
+
+      // Still loading — stay on auth routes so spinner shows; otherwise hold on splash
+      if (authState.isLoading) return isOnAuthRoute ? null : routeSplash;
+
+      final isAuthenticated = authState.value != null;
 
       // Authenticated user trying to access auth routes → redirect to home
       if (isAuthenticated && isOnAuthRoute) return routeHome;
 
       // Unauthenticated user trying to access protected routes → redirect to login
       if (!isAuthenticated && !isOnAuthRoute) return routeLogin;
+
+      // Unauthenticated user on splash screen → redirect to login once loading completes
+      if (!isAuthenticated && state.matchedLocation == routeSplash) {
+        return routeLogin;
+      }
 
       // No redirect needed
       return null;
