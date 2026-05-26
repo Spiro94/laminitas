@@ -12,6 +12,7 @@ import '../screens/album/album_view_screen.dart';
 import '../screens/search_screen.dart';
 import '../screens/statistics_screen.dart';
 import '../screens/trade_selection_screen.dart';
+import '../providers/album_provider.dart';
 
 // Route name constants — use these instead of magic strings
 const String routeSplash = '/';
@@ -42,8 +43,25 @@ GoRouter createAppRouter(Ref ref) {
 
       final isAuthenticated = authState.value != null;
 
-      // Authenticated user trying to access auth routes → redirect to home
-      if (isAuthenticated && isOnAuthRoute) return routeHome;
+      if (isAuthenticated) {
+        // Authenticated user trying to access auth routes → redirect to home
+        if (isOnAuthRoute) return routeHome;
+
+        // Check if user has an album
+        final albumState = ref.read(albumProvider);
+        if (albumState.hasValue &&
+            albumState.value == null &&
+            state.matchedLocation != routeAlbumSelection) {
+          return routeAlbumSelection;
+        }
+
+        // Redirect away from selection if already has album
+        if (albumState.hasValue &&
+            albumState.value != null &&
+            state.matchedLocation == routeAlbumSelection) {
+          return routeHome;
+        }
+      }
 
       // Unauthenticated user trying to access protected routes → redirect to login
       if (!isAuthenticated && !isOnAuthRoute) return routeLogin;
@@ -106,6 +124,7 @@ GoRoute(
 class _AuthStateNotifier extends ChangeNotifier {
   _AuthStateNotifier(Ref ref) {
     ref.listen(authProvider, (prev, next) => notifyListeners());
+    ref.listen(albumProvider, (prev, next) => notifyListeners());
   }
 }
 

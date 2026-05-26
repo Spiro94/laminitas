@@ -30,35 +30,18 @@ class HomeScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Error: $e')),
         data: (album) {
-          // No album yet — show start collection button
           if (album == null) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.photo_album, size: 80),
-                  const SizedBox(height: 16),
-                  const Text('You have no album yet.'),
-                  const SizedBox(height: 16),
-                  ElevatedButton.icon(
-                    icon: const Icon(Icons.add),
-                    label: const Text('Start My Collection'),
-                    onPressed: () => context.push(routeAlbumSelection),
-                  ),
-                ],
-              ),
-            );
+            // This should be handled by GoRouter redirect, but fallback just in case
+            return const Center(child: Text('Redirecting to album selection...'));
           }
 
           // Album exists — show progress and navigation
           return albumStickersAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) =>
-                Center(child: Text('Error loading stickers: $e')),
+            error: (e, _) => Center(child: Text('Error loading stickers: $e')),
             data: (albumStickers) {
               final owned = albumStickers.where((s) => s.totalOwnedCount > 0).length;
-              final pct =
-                  (owned / kTotalStickers * 100).clamp(0.0, 100.0);
+              final pct = (owned / kTotalStickers * 100).clamp(0.0, 100.0);
 
               return Padding(
                 padding: const EdgeInsets.all(24),
@@ -72,8 +55,7 @@ class HomeScreen extends ConsumerWidget {
                           children: [
                             Text(
                               album.name,
-                              style:
-                                  Theme.of(context).textTheme.titleLarge,
+                              style: Theme.of(context).textTheme.titleLarge,
                             ),
                             if (album.inviteCode != null) ...[
                               const SizedBox(height: 8),
@@ -87,9 +69,7 @@ class HomeScreen extends ConsumerWidget {
                             // Progress display (ALBU-02)
                             Text(
                               '$owned/$kTotalStickers stickers (${pct.toStringAsFixed(1)}%)',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .headlineSmall,
+                              style: Theme.of(context).textTheme.headlineSmall,
                             ),
                             const SizedBox(height: 12),
                             LinearProgressIndicator(

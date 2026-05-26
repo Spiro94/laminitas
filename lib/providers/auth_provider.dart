@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:developer' as developer;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:logging/logging.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../services/auth_service.dart';
 
@@ -17,6 +17,7 @@ final authProvider = AsyncNotifierProvider<AuthNotifier, User?>(
 
 class AuthNotifier extends AsyncNotifier<User?> {
   late AuthService _authService;
+  static final _log = Logger('AuthNotifier');
 
   @override
   FutureOr<User?> build() async {
@@ -46,60 +47,77 @@ class AuthNotifier extends AsyncNotifier<User?> {
   Future<void> signUp(String email, String password) async {
     // Guard against double-tap
     if (state.isLoading) return;
-    developer.log('🔐 AuthNotifier.signUp: starting', name: 'auth.notifier');
+    _log.info('🔐 AuthNotifier.signUp: starting for $email');
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(() async {
       final response = await _authService.signUp(email, password);
       if (response.user == null) {
         throw Exception('Sign-up succeeded but returned null user');
       }
-      developer.log('🔐 AuthNotifier.signUp: complete, user ${response.user!.id}', name: 'auth.notifier');
+      _log.info('🔐 AuthNotifier.signUp: complete, user ${response.user!.id}');
       return response.user;
     });
     if (state.hasError) {
-      developer.log('🔐 AuthNotifier.signUp: error — ${state.error}', name: 'auth.notifier');
+      _log.severe('🔐 AuthNotifier.signUp: error — ${state.error}', state.error, state.stackTrace);
     }
   }
 
   Future<void> signIn(String email, String password) async {
     if (state.isLoading) return;
-    developer.log('🔐 AuthNotifier.signIn: starting', name: 'auth.notifier');
+    _log.info('🔐 AuthNotifier.signIn: starting for $email');
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(() async {
       final response = await _authService.signIn(email, password);
       if (response.user == null) {
         throw Exception('Sign-in succeeded but returned null user');
       }
-      developer.log('🔐 AuthNotifier.signIn: complete, user ${response.user!.id}', name: 'auth.notifier');
+      _log.info('🔐 AuthNotifier.signIn: complete, user ${response.user!.id}');
       return response.user;
     });
     if (state.hasError) {
-      developer.log('🔐 AuthNotifier.signIn: error — ${state.error}', name: 'auth.notifier');
+      _log.severe('🔐 AuthNotifier.signIn: error — ${state.error}', state.error, state.stackTrace);
     }
   }
 
   Future<void> signOut() async {
     if (state.isLoading) return;
+    _log.info('🔐 AuthNotifier.signOut: starting');
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(() async {
       await _authService.signOut();
+      _log.info('🔐 AuthNotifier.signOut: complete');
       return null;
     });
+    if (state.hasError) {
+      _log.severe('🔐 AuthNotifier.signOut: error — ${state.error}', state.error, state.stackTrace);
+    }
   }
 
   Future<void> resetPassword(String email) async {
+    _log.info('🔐 AuthNotifier.resetPassword: starting for $email');
     // Does not change login state — just sends email
-    await AsyncValue.guard(() => _authService.resetPassword(email));
+    final result = await AsyncValue.guard(() => _authService.resetPassword(email));
+    if (result.hasError) {
+      _log.severe('🔐 AuthNotifier.resetPassword: error — ${result.error}', result.error, result.stackTrace);
+    } else {
+      _log.info('🔐 AuthNotifier.resetPassword: complete');
+    }
   }
 
   Future<void> signInWithOAuth(OAuthProvider provider) async {
     if (state.isLoading) return;
+    _log.info('🔐 AuthNotifier.signInWithOAuth: starting for $provider');
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(() async {
       await _authService.signInWithOAuth(provider);
       // OAuth completes via deep link + onAuthStateChange
       // Return current user (stream update will re-trigger build)
-      return _authService.currentUser;
+      final user = _authService.currentUser;
+      _log.info('🔐 AuthNotifier.signInWithOAuth: complete, user ${user?.id}');
+      return user;
     });
+    if (state.hasError) {
+      _log.severe('🔐 AuthNotifier.signInWithOAuth: error — ${state.error}', state.error, state.stackTrace);
+    }
   }
 }
