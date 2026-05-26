@@ -30,24 +30,9 @@ class HomeScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Error: $e')),
         data: (album) {
-          // No album yet — show start collection button
+          // No album yet — should be handled by router, but show loader if reached
           if (album == null) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.photo_album, size: 80),
-                  const SizedBox(height: 16),
-                  const Text('You have no album yet.'),
-                  const SizedBox(height: 16),
-                  ElevatedButton.icon(
-                    icon: const Icon(Icons.add),
-                    label: const Text('Start My Collection'),
-                    onPressed: () => context.push(routeAlbumSelection),
-                  ),
-                ],
-              ),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           // Album exists — show progress and navigation

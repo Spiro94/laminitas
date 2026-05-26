@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/auth_provider.dart';
+import '../providers/album_provider.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/auth/signup_screen.dart';
 import '../screens/auth/password_reset_screen.dart';
@@ -42,15 +43,29 @@ GoRouter createAppRouter(Ref ref) {
 
       final isAuthenticated = authState.value != null;
 
-      // Authenticated user trying to access auth routes → redirect to home
-      if (isAuthenticated && isOnAuthRoute) return routeHome;
-
-      // Unauthenticated user trying to access protected routes → redirect to login
-      if (!isAuthenticated && !isOnAuthRoute) return routeLogin;
-
-      // Unauthenticated user on splash screen → redirect to login once loading completes
-      if (!isAuthenticated && state.matchedLocation == routeSplash) {
+      // 1. Unauthenticated users
+      if (!isAuthenticated) {
+        if (isOnAuthRoute) return null;
+        if (state.matchedLocation == routeSplash) return routeLogin;
         return routeLogin;
+      }
+
+      // 2. Authenticated users
+
+      // Trying to access auth routes → redirect to home
+      if (isOnAuthRoute) return routeHome;
+
+      // Check album status for onboarding redirect
+      final albumState = ref.read(albumProvider);
+      final hasNoAlbum = albumState.hasValue && albumState.value == null;
+
+      if (hasNoAlbum && state.matchedLocation != routeAlbumSelection) {
+        return routeAlbumSelection;
+      }
+
+      // If on splash screen, go to home (which may then redirect to album selection)
+      if (state.matchedLocation == routeSplash) {
+        return routeHome;
       }
 
       // No redirect needed
@@ -102,10 +117,11 @@ GoRoute(
   );
 }
 
-/// ChangeNotifier that triggers GoRouter refresh when authProvider changes.
+/// ChangeNotifier that triggers GoRouter refresh when auth or album state changes.
 class _AuthStateNotifier extends ChangeNotifier {
   _AuthStateNotifier(Ref ref) {
     ref.listen(authProvider, (prev, next) => notifyListeners());
+    ref.listen(albumProvider, (prev, next) => notifyListeners());
   }
 }
 
