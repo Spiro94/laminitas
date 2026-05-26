@@ -6,15 +6,68 @@ import '../../providers/auth_provider.dart';
 import '../../services/album_service.dart';
 import '../../router/app_router.dart';
 
-/// Screen shown when user has no album yet.
-/// Only option: start the 2026 Panini World Cup collection (ALBU-01).
-class AlbumSelectionScreen extends ConsumerWidget {
+class AlbumSelectionScreen extends ConsumerStatefulWidget {
   const AlbumSelectionScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AlbumSelectionScreen> createState() => _AlbumSelectionScreenState();
+}
+
+class _AlbumSelectionScreenState extends ConsumerState<AlbumSelectionScreen> {
+  final _inviteCodeController = TextEditingController();
+  bool _isJoining = false;
+
+  @override
+  void dispose() {
+    _inviteCodeController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _handleCreateAlbum() async {
+    final user = ref.read(authProvider).value;
+    if (user == null) return;
+
+    final service = ref.read(albumServiceProvider);
+    try {
+      await service.createAlbum(user.id);
+      ref.invalidate(albumProvider);
+      ref.invalidate(albumStickersProvider);
+      if (mounted) context.go(routeHome);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to create album: $e')),
+        );
+      }
+    }
+  }
+
+  Future<void> _handleJoinAlbum() async {
+    final code = _inviteCodeController.text.trim();
+    if (code.isEmpty) return;
+
+    final user = ref.read(authProvider).value;
+    if (user == null) return;
+
+    final service = ref.read(albumServiceProvider);
+    try {
+      await service.joinAlbum(user.id, code);
+      ref.invalidate(albumProvider);
+      ref.invalidate(albumStickersProvider);
+      if (mounted) context.go(routeHome);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to join album: $e')),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Choose Your Album')),
+      appBar: AppBar(title: const Text('My Album')),
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -24,41 +77,51 @@ class AlbumSelectionScreen extends ConsumerWidget {
             const Icon(Icons.photo_album, size: 80),
             const SizedBox(height: 24),
             Text(
-              'Start your sticker collection',
+              _isJoining ? 'Join existing album' : 'Start your sticker collection',
               style: Theme.of(context).textTheme.headlineMedium,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
-              'Track your progress collecting all 1028 stickers from the 2026 FIFA World Cup Panini album.',
+              _isJoining
+                ? 'Enter the invite code shared by your friend.'
+                : 'Create your own 2026 FIFA World Cup album or join a friend\'s.',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 40),
-            ElevatedButton.icon(
-              icon: const Icon(Icons.add),
-              label: const Text('Start 2026 Panini World Cup Collection'),
-              onPressed: () async {
-                // Riverpod 3.x: .value returns null when not in data state
-                final user = ref.read(authProvider).value;
-                if (user == null) return;
-
-                final service = ref.read(albumServiceProvider);
-                try {
-                  await service.createAlbum(user.id);
-                  // Invalidate albumProvider so home screen re-fetches
-                  ref.invalidate(albumProvider);
-                  ref.invalidate(userStickersProvider);
-                  if (context.mounted) context.go(routeHome);
-                } catch (e) {
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Failed to create album: $e')),
-                    );
-                  }
-                }
-              },
-            ),
+            if (!_isJoining) ...[
+              ElevatedButton.icon(
+                icon: const Icon(Icons.add),
+                label: const Text('Create New Album'),
+                onPressed: _handleCreateAlbum,
+              ),
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.group_add),
+                label: const Text('Join Friend\'s Album'),
+                onPressed: () => setState(() => _isJoining = true),
+              ),
+            ] else ...[
+              TextField(
+                controller: _inviteCodeController,
+                decoration: const InputDecoration(
+                  labelText: 'Invite Code',
+                  hintText: 'e.g. AB1234',
+                  border: OutlineInputBorder(),
+                ),
+                textCapitalization: TextCapitalization.characters,
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: _handleJoinAlbum,
+                child: const Text('Join Album'),
+              ),
+              TextButton(
+                onPressed: () => setState(() => _isJoining = false),
+                child: const Text('Back'),
+              ),
+            ],
           ],
         ),
       ),

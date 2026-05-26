@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/sticker.dart';
 import '../../providers/album_provider.dart';
+import 'sticker_details_sheet.dart';
 
 /// Displays the album organized by team pages (mirrors physical Panini album).
 /// Each team is an expandable tile showing 20 sticker slots.
@@ -12,19 +13,21 @@ class AlbumViewScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final stickersAsync = ref.watch(stickersProvider);
-    final userStickersAsync = ref.watch(userStickersProvider);
+    final albumStickersAsync = ref.watch(albumStickersProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('My Album')),
       body: stickersAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Error loading stickers: $e')),
-        data: (stickers) => userStickersAsync.when(
+        data: (stickers) => albumStickersAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => Center(child: Text('Error loading collection: $e')),
-          data: (userStickers) {
-            // Build a set of owned sticker IDs for O(1) lookup
-            final ownedIds = userStickers.map((us) => us.stickerId).toSet();
+          data: (albumStickers) {
+            // Map sticker IDs to their album sticker info
+            final ownedMap = {
+              for (final s in albumStickers) s.stickerId: s
+            };
 
             // Group stickers by team, maintaining page_order
             final Map<String, List<Sticker>> byTeam = {};
@@ -49,7 +52,7 @@ class AlbumViewScreen extends ConsumerWidget {
                 final team = teams[index];
                 final teamStickers = byTeam[team]!;
                 final ownedCount = teamStickers
-                    .where((s) => ownedIds.contains(s.id))
+                    .where((s) => ownedMap.containsKey(s.id) && ownedMap[s.id]!.totalOwnedCount > 0)
                     .length;
 
                 return ExpansionTile(
@@ -61,14 +64,13 @@ class AlbumViewScreen extends ConsumerWidget {
                     ownedCount,
                     teamStickers.length,
                   ),
-                  children: teamStickers
-                      .map(
-                        (sticker) => _StickerSlotTile(
-                          sticker: sticker,
-                          isOwned: ownedIds.contains(sticker.id),
-                        ),
-                      )
-                      .toList(),
+                  children: teamStickers.map((sticker) {
+                    final albumSticker = ownedMap[sticker.id];
+                    return _StickerSlotTile(
+                      sticker: sticker,
+                      ownedCount: albumSticker?.totalOwnedCount ?? 0,
+                    );
+                  }).toList(),
                 );
               },
             );
@@ -97,27 +99,44 @@ class AlbumViewScreen extends ConsumerWidget {
   }
 }
 
-class _StickerSlotTile extends StatelessWidget {
+class _StickerSlotTile extends ConsumerWidget {
   final Sticker sticker;
-  final bool isOwned;
+  final int ownedCount;
 
-  const _StickerSlotTile({required this.sticker, required this.isOwned});
+  const _StickerSlotTile({required this.sticker, required this.ownedCount});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isOwned = ownedCount > 0;
     return ListTile(
       dense: true,
+      onTap: () async {
+        final album = await ref.read(albumProvider.future);
+        if (album == null || !context.mounted) return;
+
+        showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          builder: (context) => StickerDetailsSheet(
+            sticker: sticker,
+            albumId: album.id,
+          ),
+        );
+      },
       leading: CircleAvatar(
         radius: 16,
         backgroundColor: isOwned
             ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.2)
             : Colors.grey.withValues(alpha: 0.2),
-        child: Icon(
-          isOwned ? Icons.check : Icons.remove,
-          size: 16,
-          color: isOwned
-              ? Theme.of(context).colorScheme.primary
-              : Colors.grey,
+        child: Text(
+          ownedCount > 1 ? 'x$ownedCount' : (isOwned ? '✓' : ''),
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+            color: isOwned
+                ? Theme.of(context).colorScheme.primary
+                : Colors.grey,
+          ),
         ),
       ),
       title: Text(
@@ -127,9 +146,15 @@ class _StickerSlotTile extends StatelessWidget {
         ),
       ),
       subtitle: sticker.position != null ? Text(sticker.position!) : null,
-      trailing: sticker.rarity == 'special'
-          ? const Icon(Icons.star, color: Colors.amber, size: 16)
-          : null,
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (sticker.rarity == 'special')
+            const Icon(Icons.star, color: Colors.amber, size: 16),
+          const SizedBox(width: 8),
+          const Icon(Icons.chevron_right, size: 16, color: Colors.grey),
+        ],
+      ),
     );
   }
 }

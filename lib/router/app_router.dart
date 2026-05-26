@@ -9,6 +9,9 @@ import '../screens/splash_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/album/album_selection_screen.dart';
 import '../screens/album/album_view_screen.dart';
+import '../screens/search_screen.dart';
+import '../screens/statistics_screen.dart';
+import '../screens/trade_selection_screen.dart';
 
 // Route name constants — use these instead of magic strings
 const String routeSplash = '/';
@@ -17,6 +20,9 @@ const String routeSignup = '/signup';
 const String routePasswordReset = '/password-reset';
 const String routeHome = '/home';
 const String routeAlbumSelection = '/album-selection';
+const String routeSearch = '/search';
+const String routeStats = '/stats';
+const String routeTrade = '/trade';
 const String routeAlbum = '/album';
 
 /// GoRouter instance. Uses ref.read(authProvider) for redirect logic.
@@ -80,6 +86,18 @@ GoRouter createAppRouter(Ref ref) {
         path: routeAlbum,
         builder: (context, state) => const AlbumViewScreen(),
       ),
+GoRoute(
+  path: routeSearch,
+  builder: (context, state) => const SearchScreen(),
+),
+GoRoute(
+  path: routeStats,
+  builder: (context, state) => const StatisticsScreen(),
+),
+GoRoute(
+  path: routeTrade,
+  builder: (context, state) => const TradeSelectionScreen(),
+),
     ],
   );
 }
