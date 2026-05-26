@@ -13,7 +13,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final albumAsync = ref.watch(albumProvider);
-    final userStickersAsync = ref.watch(userStickersProvider);
+    final albumStickersAsync = ref.watch(albumStickersProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -51,12 +51,12 @@ class HomeScreen extends ConsumerWidget {
           }
 
           // Album exists — show progress and navigation
-          return userStickersAsync.when(
+          return albumStickersAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (e, _) =>
                 Center(child: Text('Error loading stickers: $e')),
-            data: (userStickers) {
-              final owned = userStickers.length;
+            data: (albumStickers) {
+              final owned = albumStickers.where((s) => s.totalOwnedCount > 0).length;
               final pct =
                   (owned / kTotalStickers * 100).clamp(0.0, 100.0);
 
@@ -75,6 +75,14 @@ class HomeScreen extends ConsumerWidget {
                               style:
                                   Theme.of(context).textTheme.titleLarge,
                             ),
+                            if (album.inviteCode != null) ...[
+                              const SizedBox(height: 8),
+                              SelectableText(
+                                'Invite Code: ${album.inviteCode}',
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
                             const SizedBox(height: 16),
                             // Progress display (ALBU-02)
                             Text(
@@ -97,6 +105,36 @@ class HomeScreen extends ConsumerWidget {
                       icon: const Icon(Icons.grid_view),
                       label: const Text('View Album by Team'),
                       onPressed: () => context.push(routeAlbum),
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            icon: const Icon(Icons.search),
+                            label: const Text('Search'),
+                            onPressed: () => context.push(routeSearch),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            icon: const Icon(Icons.bar_chart),
+                            label: const Text('Stats'),
+                            onPressed: () => context.push(routeStats),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    ElevatedButton.icon(
+                      icon: const Icon(Icons.swap_horiz),
+                      label: const Text('New Trade'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+                        foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
+                      ),
+                      onPressed: () => context.push(routeTrade),
                     ),
                   ],
                 ),
