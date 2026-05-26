@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:logging/logging.dart';
 import '../../providers/album_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/album_service.dart';
@@ -14,6 +15,7 @@ class AlbumSelectionScreen extends ConsumerStatefulWidget {
 }
 
 class _AlbumSelectionScreenState extends ConsumerState<AlbumSelectionScreen> {
+  final _log = Logger('AlbumSelectionScreen');
   final _inviteCodeController = TextEditingController();
   bool _isJoining = false;
 
@@ -25,15 +27,21 @@ class _AlbumSelectionScreenState extends ConsumerState<AlbumSelectionScreen> {
 
   Future<void> _handleCreateAlbum() async {
     final user = ref.read(authProvider).value;
-    if (user == null) return;
+    if (user == null) {
+      _log.warning('Attempted to create album while not logged in');
+      return;
+    }
 
+    _log.info('User ${user.id} requested album creation');
     final service = ref.read(albumServiceProvider);
     try {
       await service.createAlbum(user.id);
+      _log.info('Album created successfully for ${user.id}');
       ref.invalidate(albumProvider);
       ref.invalidate(albumStickersProvider);
       if (mounted) context.go(routeHome);
-    } catch (e) {
+    } catch (e, stack) {
+      _log.severe('Failed to create album', e, stack);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Failed to create album: $e')),
@@ -47,15 +55,21 @@ class _AlbumSelectionScreenState extends ConsumerState<AlbumSelectionScreen> {
     if (code.isEmpty) return;
 
     final user = ref.read(authProvider).value;
-    if (user == null) return;
+    if (user == null) {
+      _log.warning('Attempted to join album while not logged in');
+      return;
+    }
 
+    _log.info('User ${user.id} attempting to join album with code: $code');
     final service = ref.read(albumServiceProvider);
     try {
       await service.joinAlbum(user.id, code);
+      _log.info('Album joined successfully for ${user.id}');
       ref.invalidate(albumProvider);
       ref.invalidate(albumStickersProvider);
       if (mounted) context.go(routeHome);
-    } catch (e) {
+    } catch (e, stack) {
+      _log.severe('Failed to join album', e, stack);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Failed to join album: $e')),
